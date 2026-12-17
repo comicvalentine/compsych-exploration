@@ -299,14 +299,15 @@ def generate_model_comp_plot(model_comp, fig_dir):
     "Thompson_epsilon_eta": r"TS ($\eta,\ \epsilon$)",
     "Thompson_eta": r"TS ($\eta$)",
     "Thompson_epsilon": r"TS ($\epsilon$)",
-    "Thompson": r"TS"
+    "Thompson": r"TS",
+    # "beta_epsilon_eta": r"$\beta,\ \eta,\ \epsilon$"
     }
 
     n_models = len(model_names)
     
     fig, axes = plt.subplots(nrows=1, ncols=2, figsize=(12, 5), sharex=True)
     ax_loo = axes[0]
-    ax_loo.bar(x=range(n_models), height = model_comp["looic"], yerr=model_comp["se"], color="#1393FD")
+    ax_loo.bar(x=range(n_models), height = model_comp["looic"], yerr=2*model_comp["se"], color="#1393FD")
     ax_loo.set_ylim(ymin = model_comp["looic"].min()-0.5*model_comp["looic"].std(), 
                     ymax = model_comp["looic"].max()+0.5*model_comp["looic"].std())
     
@@ -360,7 +361,10 @@ if __name__ == "__main__":
                   Thompson_epsilon_eta = ["Q_0", "sigma_0", "eta", "epsilon"],
                   Thompson_eta = ["Q_0", "sigma_0", "eta"],
                   Thompson_epsilon = ["Q_0", "sigma_0", "epsilon"],
-                  Thompson =["Q_0", "sigma_0"]
+                  Thompson =["Q_0", "sigma_0"],
+                #   beta_epsilon_eta = ["Q_0", "beta", "eta",  "epsilon"],
+                #   VI_epsilon_eta = ["Q_0", "kappa", "eta", "epsilon"]
+
                   )
     model_list = list(model_dict.keys())
 
@@ -372,6 +376,7 @@ if __name__ == "__main__":
         model_comp = pd.read_csv(model_comp_path, index_col=0)
     else:
         model_comp = pd.DataFrame(columns=["model", "elpd", "se", "p", "looic", "map_BIC"])
+        # model_comp = pd.DataFrame(columns=["model", "elpd", "se", "p", "looic"])
 
     map_BIC = pd.read_csv("./MAP_results/model_comparison/BIC_all.csv").iloc[:n_subject, :].mean(axis=0)
     map_BIC_std = pd.read_csv("./MAP_results/model_comparison/BIC_all.csv").iloc[:n_subject, :].std(axis=0)
@@ -401,7 +406,7 @@ if __name__ == "__main__":
                                         "map_BIC": np.round(map_BIC[model_name], 2)
                                         }
 
-        ## compare posterior mean for each parameters with MAP estimates
+        # compare posterior mean for each parameters with MAP estimates
         map_estimates = pd.read_csv(f"MAP_results/parameter_estimates/{model_name}.csv").iloc[:n_subject, :]
 
         for par in params:

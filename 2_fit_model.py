@@ -41,14 +41,16 @@ def fit_HBA_model(model_name,
 
 if __name__ == "__main__":
     model_list = [
-                  "UCB_beta_epsilon_eta",
-                  "UCB_beta_epsilon",
-                  "UCB_beta_eta",
-                  "UCB_beta",
-                  "Thompson_epsilon_eta",
-                  "Thompson_epsilon",
-                  "Thompson_eta"
-                  "Thompson"
+                #   "UCB_beta_epsilon_eta",
+                #   "UCB_beta_epsilon",
+                #   "UCB_beta_eta",
+                #   "UCB_beta",
+                #   "Thompson_epsilon_eta",
+                #   "Thompson_epsilon",
+                #   "Thompson_eta"
+                #   "Thompson",
+                #   "beta_epsilon_eta",
+                "UCB2_beta_epsilon_eta",
                   ]
 
     for model_name in model_list:
